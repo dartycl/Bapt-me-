@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Baptême 🎀"/>
+<meta name="theme-color" content="#6d1a4a"/>
+<title>Baptême Lou & Alba</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#1a0d12;--s1:#25121a;--s2:#2e1620;--brd:#3d1f2c;
+  --rose:#e91e8c;--rose-dim:#e91e8c18;--rose-mid:#f48fb1;
+  --or:#f59e0b;--or-dim:#f59e0b18;
+  --vert:#22c55e;--vert-dim:#22c55e18;
+  --rouge:#ef4444;--rouge-dim:#ef444418;
+  --bleu:#60a5fa;--bleu-dim:#60a5fa18;
+  --txt:#fdf0f5;--sub:#c9a0b4;--dim:#5a3048;
+  --r:14px;--rs:9px;
+  --safe-top:env(safe-area-inset-top);--safe-bot:env(safe-area-inset-bottom);
+  --font:'DM Sans',system-ui,sans-serif;
+}
+html,body{background:var(--bg);color:var(--txt);font-family:var(--font);min-height:100dvh;overflow-x:hidden}
+button,input,select,textarea{font-family:var(--font);outline:none;border:none}
+button{cursor:pointer}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--brd);border-radius:99px}
+#hdr{position:sticky;top:0;z-index:90;background:rgba(26,13,18,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--brd);padding-top:var(--safe-top)}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px}
+.logo-box{width:36px;height:36px;background:linear-gradient(135deg,var(--rose),#c2185b);border-radius:10px;display:grid;place-items:center;font-size:20px}
+.save-pill{font-size:11px;font-weight:700;color:var(--vert);background:var(--vert-dim);border:1px solid #22c55e33;padding:3px 10px;border-radius:99px;opacity:0;transition:opacity .3s}
+.save-pill.on{opacity:1}
+#nav{background:var(--s1);border-bottom:1px solid var(--brd);display:flex;overflow-x:auto;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+.nav-btn{flex-shrink:0;padding:0 14px;height:46px;font-size:12px;font-weight:500;color:var(--sub);background:none;border-bottom:2px solid transparent;transition:all .18s;white-space:nowrap;position:relative}
+.nav-btn.on{color:var(--rose);font-weight:700;border-bottom-color:var(--rose)}
+.nav-dot{position:absolute;top:10px;right:4px;width:6px;height:6px;background:var(--rouge);border-radius:50%;border:2px solid var(--s1);display:none}
+.nav-dot.on{display:block}
+#body{max-width:640px;margin:0 auto;padding:16px 12px 100px}
+.card{background:var(--s2);border:1px solid var(--brd);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.card.warn{border-color:#ef444455;background:#ef444408}
+.card-title{font-weight:800;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(min-width:460px){.sg{grid-template-columns:repeat(4,1fr)}}
+.sc{background:var(--s2);border:1px solid var(--brd);border-radius:var(--r);padding:14px}
+.sc-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--sub);margin-bottom:5px}
+.sc-val{font-size:24px;font-weight:900;line-height:1}
+.sc-sub{font-size:11px;color:var(--sub);margin-top:3px}
+.b{display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid transparent}
+.b-rose{background:var(--rose-dim);color:var(--rose);border-color:#e91e8c33}
+.b-g{background:var(--vert-dim);color:var(--vert);border-color:#22c55e33}
+.b-a{background:var(--or-dim);color:var(--or);border-color:#f59e0b33}
+.b-r{background:var(--rouge-dim);color:var(--rouge);border-color:#ef444433}
+.b-x{background:#3a425933;color:var(--sub);border-color:#3a425966}
+.bar{background:var(--brd);border-radius:99px;height:8px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.btn{padding:10px 16px;border-radius:var(--rs);font-size:13px;font-weight:700;transition:opacity .15s;border:none}
+.btn:active{opacity:.72}
+.btn-rose{background:linear-gradient(135deg,var(--rose),#c2185b);color:#fff}
+.btn-g{background:var(--vert);color:#fff}
+.btn-r{background:var(--rouge);color:#fff}
+.btn-ghost{background:transparent;color:var(--sub);border:1px solid var(--brd)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-xs{padding:4px 9px;font-size:11px}
+#fab{position:fixed;right:18px;bottom:calc(22px + var(--safe-bot));z-index:80;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#c2185b);color:#fff;font-size:28px;display:grid;place-items:center;box-shadow:0 6px 28px #e91e8c55;border:none;transition:transform .18s}
+#fab:active{transform:scale(.91)}
+.form-box{background:var(--s2);border:1px solid var(--brd);border-radius:var(--r);padding:18px}
+.form-title{font-weight:900;font-size:17px;margin-bottom:16px}
+.frow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.f{display:flex;flex-direction:column;gap:5px;flex:1;min-width:130px}
+.f label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+.f input,.f select,.f textarea{background:var(--s1);border:1px solid var(--brd);border-radius:var(--rs);color:var(--txt);padding:10px 12px;font-size:14px;width:100%;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--rose)}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23c9a0b4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.f textarea{resize:vertical;min-height:80px}
+.tog-row{display:flex;align-items:center;gap:12px;padding:7px 0;cursor:pointer;user-select:none}
+.tog-track{width:44px;height:24px;border-radius:99px;background:var(--brd);position:relative;transition:background .2s;flex-shrink:0}
+.tog-track.on{background:var(--rose)}
+.tog-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px #0004}
+.tog-track.on .tog-thumb{left:23px}
+.tog-lbl{font-size:14px;font-weight:500}
+.planning-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--brd)}
+.planning-time{font-weight:800;font-size:13px;color:var(--rose);min-width:56px;flex-shrink:0}
+.planning-desc{font-size:13px;color:var(--txt);line-height:1.5}
+.todo-cat{background:linear-gradient(90deg,var(--rose-dim),transparent);border-left:3px solid var(--rose);padding:8px 12px;border-radius:0 8px 8px 0;font-weight:800;font-size:13px;color:var(--rose);margin-bottom:6px;margin-top:4px}
+.todo-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--brd)}
+.todo-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--brd);display:grid;place-items:center;flex-shrink:0;cursor:pointer;transition:all .15s;margin-top:1px}
+.todo-check.done{background:var(--vert);border-color:var(--vert)}
+.todo-text{flex:1}
+.todo-label{font-size:13px;color:var(--txt);line-height:1.4}
+.todo-label.done{text-decoration:line-through;color:var(--sub)}
+.todo-meta{font-size:11px;color:var(--sub);margin-top:2px}
+.todo-deadline{font-size:11px;color:var(--or);font-weight:600}
+.budget-cat{font-weight:800;font-size:12px;color:var(--rose);text-transform:uppercase;letter-spacing:.5px;padding:8px 0 4px;border-bottom:1px solid var(--rose-dim)}
+.budget-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--brd);gap:8px}
+.budget-label{font-size:13px;color:var(--txt);flex:1}
+.budget-detail{font-size:11px;color:var(--sub);margin-top:1px;font-style:italic}
+.budget-amounts{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.budget-bgt{font-size:12px;color:var(--sub)}
+.budget-dep{font-size:13px;font-weight:700}
+.invite-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--brd)}
+.invite-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+.invite-info{flex:1}
+.invite-name{font-weight:700;font-size:14px}
+.invite-meta{font-size:11px;color:var(--sub);margin-top:1px}
+.note-card{background:var(--s2);border:1px solid var(--brd);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.note-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.note-title{font-weight:700;font-size:14px}
+.note-date{font-size:11px;color:var(--sub)}
+.note-content{font-size:13px;color:var(--sub);line-height:1.6;white-space:pre-wrap}
+#ov{position:fixed;inset:0;background:#00000090;z-index:200;display:none;align-items:flex-end;justify-content:center;padding-bottom:var(--safe-bot)}
+#ov.on{display:flex}
+.modal{background:var(--s2);border:1px solid var(--brd);border-radius:var(--r) var(--r) 0 0;padding:22px;width:100%;max-width:640px}
+.modal-title{font-weight:800;font-size:16px;margin-bottom:6px}
+.modal-text{color:var(--sub);font-size:14px;margin-bottom:18px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.empty{text-align:center;padding:48px 20px;color:var(--sub)}
+.empty-ico{font-size:44px;margin-bottom:10px}
+.srch{position:relative;margin-bottom:12px}
+.srch input{width:100%;background:var(--s2);border:1px solid var(--brd);border-radius:var(--rs);color:var(--txt);padding:10px 12px 10px 36px;font-size:14px}
+.srch-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--sub)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.anim{animation:up .22s ease both}
+</style>
+</head>
+<body>
+<div id="hdr">
+  <div class="hdr-inner">
+    <div class="logo"><div class="logo-box">🎀</div>Lou & Alba</div>
+    <span class="save-pill" id="spill">✓ Sauvegardé</span>
+  </div>
+</div>
+<div id="nav">
+  <button class="nav-btn on" data-t="dash" onclick="go('dash')">📊 Accueil</button>
+  <button class="nav-btn" data-t="budget" onclick="go('budget')">💰 Budget</button>
+  <button class="nav-btn" data-t="todo" onclick="go('todo')">✅ Todo<span class="nav-dot" id="todo-dot"></span></button>
+  <button class="nav-btn" data-t="invites" onclick="go('invites')">👥 Invités</button>
+  <button class="nav-btn" data-t="notes" onclick="go('notes')">📝 Notes</button>
+</div>
+<div id="body"></div>
+<button id="fab" onclick="onFab()">+</button>
+<div id="ov" onclick="closeMod(event)">
+  <div class="modal">
+    <div class="modal-title" id="mod-t"></div>
+    <div class="modal-text" id="mod-s"></div>
+    <div class="modal-actions" id="mod-a"></div>
+  </div>
+</div>
+<script>
+const KEY='bapteme_v1';
+const DEF={budget_total:2000,depenses:[
+{id:1,cat:"🎈 Animations",label:"Structure gonflable",detail:"Réservée ✅",budgete:200,depense:200,statut:"paid"},
+{id:2,cat:"🎈 Animations",label:"Machine barbe à papa",detail:"Avec sucre & accessoires ✅",budgete:50,depense:50,statut:"paid"},
+{id:3,cat:"🎈 Animations",label:"Bar à bonbons",detail:"Bonbons, bocaux, étiquettes",budgete:80,depense:0,statut:"todo"},
+{id:4,cat:"🎈 Animations",label:"Jeux & sacs surprises",detail:"Activités enfants",budgete:40,depense:0,statut:"todo"},
+{id:5,cat:"🍽️ Buffet midi",label:"Charcuterie & fromages",detail:"Pour 27 personnes",budgete:80,depense:0,statut:"todo"},
+{id:6,cat:"🍽️ Buffet midi",label:"Salades composées",detail:"3-4 variétés",budgete:50,depense:0,statut:"todo"},
+{id:7,cat:"🍽️ Buffet midi",label:"Pain & viennoiseries",detail:"Boulangerie",budgete:30,depense:0,statut:"todo"},
+{id:8,cat:"🍽️ Buffet midi",label:"Verrines & desserts midi",detail:"",budgete:60,depense:0,statut:"todo"},
+{id:9,cat:"🍖 Grillades soir",label:"Viandes & brochettes",detail:"Pour 27 personnes",budgete:100,depense:0,statut:"todo"},
+{id:10,cat:"🍖 Grillades soir",label:"Salades & accompagnements",detail:"Sauces, pain",budgete:40,depense:0,statut:"todo"},
+{id:11,cat:"🍖 Grillades soir",label:"Gâteau baptême",detail:"Lou & Alba — à commander",budgete:60,depense:0,statut:"todo"},
+{id:12,cat:"🍹 Boissons",label:"Bar à cocktails",detail:"Sirops, jus, pétillants, déco",budgete:80,depense:0,statut:"todo"},
+{id:13,cat:"🍹 Boissons",label:"Vins rouge blanc rosé",detail:"~6 bouteilles chaque",budgete:90,depense:0,statut:"todo"},
+{id:14,cat:"🍹 Boissons",label:"Bières",detail:"~2 caisses",budgete:50,depense:0,statut:"todo"},
+{id:15,cat:"🍹 Boissons",label:"Softs eaux glaçons",detail:"",budgete:50,depense:0,statut:"todo"},
+{id:16,cat:"🎀 Décoration",label:"Déco Action",detail:"Achetée ✅",budgete:126,depense:126,statut:"paid"},
+{id:17,cat:"🎀 Décoration",label:"Ballons & guirlandes",detail:"Compléments déco",budgete:50,depense:0,statut:"todo"},
+{id:18,cat:"🎀 Décoration",label:"Table honneur & gâteau",detail:"Présentoirs bougies chiffres",budgete:30,depense:0,statut:"todo"},
+{id:19,cat:"👗 Tenues",label:"Tenue Lou 5 ans",detail:"",budgete:0,depense:0,statut:"todo"},
+{id:20,cat:"👗 Tenues",label:"Tenue Alba 1 an",detail:"",budgete:0,depense:0,statut:"todo"},
+{id:21,cat:"👗 Tenues",label:"Accessoires couronnes",detail:"",budgete:30,depense:0,statut:"todo"},
+{id:22,cat:"📦 Divers",label:"Vaisselle jetable nappes",detail:"Assiettes couverts serviettes",budgete:40,depense:0,statut:"todo"},
+{id:23,cat:"📦 Divers",label:"Imprévus",detail:"Réserve",budgete:60,depense:0,statut:"todo"}
+],todos:[
+{id:1,cat:"📋 Administratif",label:"Confirmer heure avec le prêtre",deadline:"Avant mai",done:true},
+{id:2,cat:"📋 Administratif",label:"Invitations envoyées",deadline:"Fait",done:true},
+{id:3,cat:"📋 Administratif",label:"Confirmer nombre de présents",deadline:"1er mai",done:false},
+{id:4,cat:"📋 Administratif",label:"Confirmer parrain & marraine",deadline:"Avant baptême",done:false},
+{id:5,cat:"🎈 Animations",label:"Confirmer livraison structure gonflable",deadline:"15 mai",done:true},
+{id:6,cat:"🎈 Animations",label:"Confirmer machine barbe à papa",deadline:"15 mai",done:true},
+{id:7,cat:"🎈 Animations",label:"Acheter bonbons bar à bonbons",deadline:"10 mai",done:false},
+{id:8,cat:"🎈 Animations",label:"Préparer bocaux & étiquettes",deadline:"14 mai",done:false},
+{id:9,cat:"🎈 Animations",label:"Préparer sacs surprises enfants",deadline:"15 mai",done:false},
+{id:10,cat:"🍽️ Repas",label:"Commander charcuterie & fromages",deadline:"13 mai",done:false},
+{id:11,cat:"🍽️ Repas",label:"Préparer salades composées",deadline:"15 mai soir",done:false},
+{id:12,cat:"🍽️ Repas",label:"Acheter pain & viennoiseries",deadline:"16 mai matin",done:false},
+{id:13,cat:"🍽️ Repas",label:"Commander gâteau baptême",deadline:"15 mai",done:false},
+{id:14,cat:"🍽️ Repas",label:"Acheter viandes pour grillades",deadline:"15 mai",done:false},
+{id:15,cat:"🍽️ Repas",label:"Préparer marinades & sauces",deadline:"15 mai soir",done:false},
+{id:16,cat:"🍹 Boissons",label:"Acheter vins rouge blanc rosé",deadline:"13 mai",done:false},
+{id:17,cat:"🍹 Boissons",label:"Acheter bières",deadline:"13 mai",done:false},
+{id:18,cat:"🍹 Boissons",label:"Acheter sirops & jus cocktails",deadline:"13 mai",done:false},
+{id:19,cat:"🍹 Boissons",label:"Acheter glaçons",deadline:"16 mai matin",done:false},
+{id:20,cat:"🎀 Décoration",label:"Déco Action achetée",deadline:"Fait",done:true},
+{id:21,cat:"🎀 Décoration",label:"Acheter ballons complémentaires",deadline:"10 mai",done:false},
+{id:22,cat:"🎀 Décoration",label:"Gonfler les ballons",deadline:"15 mai soir",done:false},
+{id:23,cat:"🎀 Décoration",label:"Installer toute la décoration",deadline:"16 mai matin",done:false},
+{id:24,cat:"🎀 Décoration",label:"Préparer table honneur Lou & Alba",deadline:"16 mai matin",done:false},
+{id:25,cat:"🎀 Décoration",label:"Prévoir livre or & photos souvenirs",deadline:"14 mai",done:false},
+{id:26,cat:"👗 Tenues",label:"Acheter tenue Lou",deadline:"10 mai",done:false},
+{id:27,cat:"👗 Tenues",label:"Acheter tenue Alba",deadline:"10 mai",done:false},
+{id:28,cat:"👗 Tenues",label:"Tenues propres & repassées",deadline:"15 mai",done:false},
+{id:29,cat:"🏠 Logistique",label:"Confirmer & préparer le lieu",deadline:"À vérifier",done:false},
+{id:30,cat:"🏠 Logistique",label:"Tables & chaises suffisantes",deadline:"10 mai",done:false},
+{id:31,cat:"🏠 Logistique",label:"Acheter vaisselle jetable & nappes",deadline:"12 mai",done:false},
+{id:32,cat:"🏠 Logistique",label:"Prévoir espace bébé pour Alba",deadline:"15 mai",done:false},
+{id:33,cat:"📸 Photos",label:"Charger appareils photo & téléphones",deadline:"15 mai soir",done:false},
+{id:34,cat:"📸 Photos",label:"Désigner responsable photo famille",deadline:"Avant",done:false},
+{id:35,cat:"📸 Photos",label:"Préparer coin photo décor fond",deadline:"16 mai matin",done:false}
+],invites:[
+{id:1,nom:"Lou",lien:"Fêtée",type:"enfant",age:"5 ans",confirme:true,note:""},
+{id:2,nom:"Alba",lien:"Fêtée",type:"bebe",age:"1 an",confirme:true,note:""},
+{id:3,nom:"",lien:"Père",type:"adulte",age:"",confirme:true,note:""},
+{id:4,nom:"",lien:"Mère",type:"adulte",age:"",confirme:true,note:""},
+{id:5,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:6,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:7,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:8,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:9,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:10,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:11,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:12,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:13,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:14,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:15,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:16,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:17,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:18,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:19,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:20,nom:"",lien:"",type:"adulte",age:"",confirme:false,note:""},
+{id:21,nom:"",lien:"",type:"enfant",age:"",confirme:false,note:""},
+{id:22,nom:"",lien:"",type:"enfant",age:"",confirme:false,note:""},
+{id:23,nom:"",lien:"",type:"enfant",age:"",confirme:false,note:""},
+{id:24,nom:"",lien:"",type:"enfant",age:"",confirme:false,note:""},
+{id:25,nom:"",lien:"",type:"enfant",age:"",confirme:false,note:""},
+{id:26,nom:"",lien:"",type:"bebe",age:"",confirme:false,note:""},
+{id:27,nom:"",lien:"",type:"bebe",age:"",confirme:false,note:""}
+],notes:[
+{id:1,titre:"🎂 Idées gâteau",contenu:"Thème : fleurs ? papillons ? prénoms Lou & Alba ?\nTaille : pour 27 personnes\nType : pièce montée ou layer cake ?\nÀ commander avant le 10 mai !",date:"Mai 2025"},
+{id:2,titre:"🍹 Bar à cocktails",contenu:"Sans alcool : grenadine + pétillant\nMojito virgin : citron vert + menthe + sucre + eau gazeuse\nLimonade rose : framboise + citron\nAdultes : Mojito Spritz Rosé piscine\nDéco : pailles colorées tranches de fruits",date:"Mai 2025"},
+{id:3,titre:"🍬 Bar à bonbons",contenu:"Couleurs : rose & blanc pour Lou et Alba\nBocaux en verre transparents\nBonbons : chamallows oursons dragées sucettes\nÉtiquettes personnalisées avec prénoms\nPetits sacs cadeaux pour les enfants",date:"Mai 2025"},
+{id:4,titre:"💡 Idées diverses",contenu:"Playlist : douce aprem animée le soir\nLivre d'or : faire signer par tous\nBeau cadre photo Lou & Alba à l'entrée\nPetits sachets de dragées souvenirs\nPrévoir plan B si mauvais temps !",date:"Mai 2025"}
+],ctr:200};
+
+let D={budget_total:2000,depenses:[],todos:[],invites:[],notes:[],ctr:200};
+let UI={tab:'dash',q:''};
+
+function sauv(){try{localStorage.setItem(KEY,JSON.stringify(D));flash();}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);Object.assign(D,p);}else{Object.assign(D,JSON.parse(JSON.stringify(DEF)));}}catch(e){Object.assign(D,JSON.parse(JSON.stringify(DEF)));}}
+function flash(){const p=document.getElementById('spill');p.classList.add('on');setTimeout(()=>p.classList.remove('on'),2000);}
+function nid(){return D.ctr++;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function euros(n){return(parseFloat(n)||0).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0})+'€';}
+function typeLabel(t){return{adulte:'👤 Adulte',enfant:'🧒 Enfant',bebe:'👶 Bébé'}[t]||t;}
+function typeColor(t){return{adulte:'b-rose',enfant:'b-a',bebe:'b-g'}[t]||'b-x';}
+
+function go(tab){
+  UI.tab=tab;UI.q='';
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  document.getElementById('fab').style.display=tab==='dash'?'none':'grid';
+  render();
+}
+function onFab(){
+  if(UI.tab==='budget')openDepForm();
+  if(UI.tab==='todo')openTodoForm(null);
+  if(UI.tab==='invites')openInvForm();
+  if(UI.tab==='notes')openNoteForm();
+}
+
+function render(){
+  const pending=D.todos.filter(t=>!t.done).length;
+  document.getElementById('todo-dot').classList.toggle('on',pending>0);
+  const el=document.getElementById('body');
+  const d=document.createElement('div');d.className='anim';
+  d.innerHTML={dash:rDash,budget:rBudget,todo:rTodo,invites:rInvites,notes:rNotes}[UI.tab]();
+  el.innerHTML='';el.appendChild(d);
+}
+
+function rDash(){
+  const dep=D.depenses.reduce((s,d)=>s+parseFloat(d.depense||0),0);
+  const bud=D.depenses.reduce((s,d)=>s+parseFloat(d.budgete||0),0);
+  const reste=D.budget_total-dep;
+  const pct=Math.min(100,Math.round(dep/D.budget_total*100));
+  const conf=D.invites.filter(i=>i.confirme).length;
+  const tdLeft=D.todos.filter(t=>!t.done).length;
+  const tdDone=D.todos.filter(t=>t.done).length;
+  const col=pct>=90?'var(--rouge)':pct>=60?'var(--or)':'var(--rose)';
+  const j=Math.ceil((new Date('2025-05-16')-new Date())/864e5);
+  const jL=j>0?'J-'+j:j===0?'Cest aujourd hui !':'Cest passe !';
+  return`<div style="background:linear-gradient(135deg,var(--s2),#3d0a28);border:1px solid var(--brd);border-radius:var(--r);padding:20px;margin-bottom:12px;text-align:center">
+    <div style="font-size:36px;margin-bottom:6px">🎀</div>
+    <div style="font-weight:900;font-size:20px;margin-bottom:4px">Baptême de Lou & Alba</div>
+    <div style="color:var(--sub);font-size:13px">16 mai 2025 • Église à 16h30</div>
+    <div style="margin-top:12px;display:inline-block;background:var(--rose-dim);border:1px solid var(--rose);border-radius:99px;padding:6px 18px;font-weight:800;font-size:16px;color:var(--rose)">${jL}</div>
+  </div>
+  <div class="sg">
+    <div class="sc"><div class="sc-lbl">Dépensé</div><div class="sc-val" style="color:${col}">${euros(dep)}</div><div class="sc-sub">sur ${euros(D.budget_total)}</div></div>
+    <div class="sc"><div class="sc-lbl">Reste</div><div class="sc-val" style="color:var(--vert)">${euros(reste)}</div><div class="sc-sub">à dépenser</div></div>
+    <div class="sc"><div class="sc-lbl">Invités</div><div class="sc-val" style="color:var(--rose)">${conf}</div><div class="sc-sub">confirmés</div></div>
+    <div class="sc"><div class="sc-lbl">Tâches</div><div class="sc-val" style="color:var(--or)">${tdLeft}</div><div class="sc-sub">restantes</div></div>
+  </div>
+  <div class="card"><div class="card-title">💰 Budget — ${pct}% utilisé</div>
+    <div class="bar"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:6px">
+      <span>Dépensé : <b style="color:var(--txt)">${euros(dep)}</b></span>
+      <span>Budgété : <b style="color:var(--txt)">${euros(bud)}</b></span>
+    </div>
+  </div>
+  <div class="card"><div class="card-title">📅 Planning du 16 mai</div>
+    <div class="planning-item"><div class="planning-time">Matin</div><div class="planning-desc">🌅 Préparation & décoration du lieu</div></div>
+    <div class="planning-item"><div class="planning-time">12h00</div><div class="planning-desc">🥗 Buffet froid — repas du midi</div></div>
+    <div class="planning-item"><div class="planning-time">16h00</div><div class="planning-desc">⛪ Départ pour l'église</div></div>
+    <div class="planning-item"><div class="planning-time">16h30</div><div class="planning-desc">✝️ <b>Cérémonie du baptême de Lou & Alba</b></div></div>
+    <div class="planning-item"><div class="planning-time">Après</div><div class="planning-desc">🎉 Retour — animations & bar à bonbons</div></div>
+    <div class="planning-item" style="border:none"><div class="planning-time">Soir</div><div class="planning-desc">🍖 Grillades & soirée en famille</div></div>
+  </div>
+  <div class="card"><div class="card-title">✅ Tâches — ${Math.round(tdDone/(D.todos.length||1)*100)}% faites</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px"><span class="b b-g">✅ ${tdDone} faites</span><span class="b b-a">⏳ ${tdLeft} restantes</span></div>
+    <div class="bar"><div class="bar-fill" style="width:${Math.round(tdDone/(D.todos.length||1)*100)}%;background:var(--vert)"></div></div>
+  </div>
+  <div class="card"><div class="card-title">👥 Invités</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="b b-rose">👤 ${D.invites.filter(i=>i.type==='adulte').length} adultes</span>
+      <span class="b b-a">🧒 ${D.invites.filter(i=>i.type==='enfant').length} enfants</span>
+      <span class="b b-g">👶 ${D.invites.filter(i=>i.type==='bebe').length} bébés</span>
+      <span class="b b-g">✅ ${conf} confirmés</span>
+    </div>
+  </div>`;
+}
+
+function rBudget(){
+  const dep=D.depenses.reduce((s,d)=>s+parseFloat(d.depense||0),0);
+  const reste=D.budget_total-dep;
+  const cats={};D.depenses.forEach(d=>{if(!cats[d.cat])cats[d.cat]=[];cats[d.cat].push(d);});
+  let h=`<div style="background:var(--s2);border:1px solid var(--brd);border-radius:var(--r);padding:14px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div><div style="font-size:10px;color:var(--sub);text-transform:uppercase">Budget</div><div style="font-weight:900;font-size:22px;color:var(--rose)">${euros(D.budget_total)}</div></div>
+      <div><div style="font-size:10px;color:var(--sub);text-transform:uppercase">Dépensé</div><div style="font-weight:900;font-size:22px;color:var(--or)">${euros(dep)}</div></div>
+      <div><div style="font-size:10px;color:var(--sub);text-transform:uppercase">Reste</div><div style="font-weight:900;font-size:22px;color:var(--vert)">${euros(reste)}</div></div>
+    </div>
+    <div class="bar"><div class="bar-fill" style="width:${Math.min(100,Math.round(dep/D.budget_total*100))}%;background:var(--rose)"></div></div>
+  </div>`;
+  Object.keys(cats).forEach(cat=>{
+    h+=`<div class="card"><div class="budget-cat">${cat}</div>`;
+    cats[cat].forEach(d=>{
+      const col=d.statut==='paid'?'var(--vert)':d.depense>0?'var(--or)':'var(--sub)';
+      const badge=d.statut==='paid'?'<span class="b b-g" style="font-size:10px">✅ Payé</span>':d.depense>0?'<span class="b b-a" style="font-size:10px">⚠️ Partiel</span>':'<span class="b b-x" style="font-size:10px">⏳ À faire</span>';
+      h+=`<div class="budget-row"><div style="flex:1"><div class="budget-label">${esc(d.label)}</div>${d.detail?`<div class="budget-detail">${esc(d.detail)}</div>`:''}<div style="margin-top:4px">${badge}</div></div>
+        <div class="budget-amounts"><div style="text-align:right"><div class="budget-bgt">${euros(d.budgete)}</div><div class="budget-dep" style="color:${col}">${d.depense>0?euros(d.depense):'—'}</div></div>
+        <button class="btn btn-ghost btn-xs" onclick="editDep(${d.id})">✏️</button></div></div>`;
+    });
+    h+=`</div>`;
+  });
+  return h;
+}
+
+function rTodo(){
+  const cats={};D.todos.forEach(t=>{if(!cats[t.cat])cats[t.cat]=[];cats[t.cat].push(t);});
+  const done=D.todos.filter(t=>t.done).length;
+  let h=`<div style="display:flex;gap:8px;margin-bottom:12px"><span class="b b-g">✅ ${done} faites</span><span class="b b-a">⏳ ${D.todos.length-done} restantes</span></div>`;
+  Object.keys(cats).forEach(cat=>{
+    const cd=cats[cat].filter(t=>t.done).length;
+    h+=`<div class="card"><div class="todo-cat">${cat} <span style="font-size:11px;font-weight:500;color:var(--sub)">${cd}/${cats[cat].length}</span></div>`;
+    cats[cat].forEach(t=>{
+      h+=`<div class="todo-item"><div class="todo-check ${t.done?'done':''}" onclick="togTodo(${t.id})">${t.done?'✓':''}</div>
+        <div class="todo-text"><div class="todo-label ${t.done?'done':''}">${esc(t.label)}</div><div class="todo-meta">⏰ <span class="todo-deadline">${esc(t.deadline)}</span></div></div>
+        <button class="btn btn-ghost btn-xs" onclick="delTodo(${t.id})">🗑</button></div>`;
+    });
+    h+=`</div>`;
+  });
+  return h;
+}
+
+function rInvites(){
+  const q=UI.q.toLowerCase();
+  let list=q?D.invites.filter(i=>(i.nom||'').toLowerCase().includes(q)||(i.lien||'').toLowerCase().includes(q)):D.invites;
+  const conf=D.invites.filter(i=>i.confirme).length;
+  const emojis={adulte:'👤',enfant:'🧒',bebe:'👶'};
+  const colors={adulte:'#e91e8c',enfant:'#f59e0b',bebe:'#22c55e'};
+  let h=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <span class="b b-rose">👤 ${D.invites.filter(i=>i.type==='adulte').length} adultes</span>
+    <span class="b b-a">🧒 ${D.invites.filter(i=>i.type==='enfant').length} enfants</span>
+    <span class="b b-g">👶 ${D.invites.filter(i=>i.type==='bebe').length} bébés</span>
+    <span class="b b-g">✅ ${conf}/${D.invites.length} confirmés</span>
+  </div>
+  <div class="srch"><span class="srch-ico">🔍</span><input placeholder="Rechercher…" value="${esc(UI.q)}" oninput="UI.q=this.value;render()"/></div>
+  <div class="card">`;
+  list.forEach(inv=>{
+    const bg=colors[inv.type]+'22';const col=colors[inv.type];
+    h+=`<div class="invite-row"><div class="invite-avatar" style="background:${bg};color:${col}">${emojis[inv.type]||'👤'}</div>
+      <div class="invite-info"><div class="invite-name">${inv.nom||'<span style="color:var(--sub);font-style:italic">Sans nom</span>'}</div>
+      <div class="invite-meta">${inv.lien?esc(inv.lien)+' • ':''}<span class="${typeColor(inv.type)}" style="font-size:11px">${typeLabel(inv.type)}</span>${inv.age?' • '+inv.age:''}</div>
+      ${inv.note?`<div style="font-size:11px;color:var(--sub);margin-top:2px;font-style:italic">${esc(inv.note)}</div>`:''}</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+        <span class="${inv.confirme?'b b-g':'b b-x'}" style="font-size:10px">${inv.confirme?'✅ Confirmé':'⏳ En attente'}</span>
+        <div style="display:flex;gap:6px"><button class="btn btn-ghost btn-xs" onclick="editInv(${inv.id})">✏️</button><button class="btn btn-ghost btn-xs" onclick="delInv(${inv.id})">🗑</button></div>
+      </div></div>`;
+  });
+  h+=`</div>`;return h;
+}
+
+function rNotes(){
+  if(!D.notes.length)return`<div class="empty"><div class="empty-ico">📝</div><div>Aucune note. Appuie sur + pour ajouter.</div></div>`;
+  return D.notes.slice().reverse().map(n=>`<div class="note-card">
+    <div class="note-title-row"><div class="note-title">${esc(n.titre)}</div>
+    <div style="display:flex;gap:6px;align-items:center"><span class="note-date">${esc(n.date)}</span>
+    <button class="btn btn-ghost btn-xs" onclick="editNote(${n.id})">✏️</button>
+    <button class="btn btn-ghost btn-xs" onclick="delNote(${n.id})">🗑</button></div></div>
+    <div class="note-content">${esc(n.contenu)}</div></div>`).join('');
+}
+
+function togTodo(id){const t=D.todos.find(x=>x.id===id);if(t){t.done=!t.done;sauv();render();}}
+function delTodo(id){D.todos=D.todos.filter(x=>x.id!==id);sauv();render();}
+
+function openTodoForm(id){
+  const t=id?D.todos.find(x=>x.id===id):null;
+  showModal(id?'✏️ Modifier':'➕ Nouvelle tâche',
+    `<div class="frow"><div class="f"><label>Tâche *</label><input id="m-l" value="${esc(t?.label||'')}" placeholder="Ex: Acheter bonbons"/></div></div>
+     <div class="frow"><div class="f"><label>Catégorie</label><input id="m-c" value="${esc(t?.cat||'')}" placeholder="Ex: 🎈 Animations"/></div>
+     <div class="f"><label>Date limite</label><input id="m-d" value="${esc(t?.deadline||'')}" placeholder="Ex: 10 mai"/></div></div>`,
+    ()=>{
+      const label=document.getElementById('m-l').value;if(!label){alert('Remplis la tâche !');return;}
+      if(id){const x=D.todos.find(x=>x.id===id);x.label=label;x.cat=document.getElementById('m-c').value||x.cat;x.deadline=document.getElementById('m-d').value;}
+      else D.todos.push({id:nid(),cat:document.getElementById('m-c').value||'📋 Divers',label,deadline:document.getElementById('m-d').value,done:false});
+      sauv();closeMod();render();
+    });
+}
+
+function editDep(id){
+  const d=D.depenses.find(x=>x.id===id);if(!d)return;
+  showModal('✏️ Modifier la dépense',
+    `<div class="frow"><div class="f"><label>Article</label><input id="m-l" value="${esc(d.label)}"/></div></div>
+     <div class="frow"><div class="f"><label>Budgété (€)</label><input type="number" id="m-b" value="${d.budgete}"/></div>
+     <div class="f"><label>Dépensé (€)</label><input type="number" id="m-d" value="${d.depense}"/></div></div>
+     <div class="frow"><div class="f"><label>Détail</label><input id="m-dt" value="${esc(d.detail)}"/></div></div>
+     <div class="frow"><div class="f"><label>Statut</label><select id="m-s">
+       <option value="todo" ${d.statut==='todo'?'selected':''}>⏳ À faire</option>
+       <option value="partial" ${d.statut==='partial'?'selected':''}>⚠️ Partiel</option>
+       <option value="paid" ${d.statut==='paid'?'selected':''}>✅ Payé</option>
+     </select></div></div>`,
+    ()=>{
+      d.label=document.getElementById('m-l').value;
+      d.budgete=parseFloat(document.getElementById('m-b').value)||0;
+      d.depense=parseFloat(document.getElementById('m-d').value)||0;
+      d.detail=document.getElementById('m-dt').value;
+      d.statut=document.getElementById('m-s').value;
+      sauv();closeMod();render();
+    });
+}
+
+function openDepForm(){
+  showModal('➕ Nouvelle dépense',
+    `<div class="frow"><div class="f"><label>Article *</label><input id="m-l" placeholder="Ex: Fleurs"/></div></div>
+     <div class="frow"><div class="f"><label>Catégorie</label><input id="m-c" placeholder="Ex: 🎀 Décoration"/></div></div>
+     <div class="frow"><div class="f"><label>Budgété (€)</label><input type="number" id="m-b" placeholder="0"/></div>
+     <div class="f"><label>Dépensé (€)</label><input type="number" id="m-d" placeholder="0"/></div></div>`,
+    ()=>{
+      const label=document.getElementById('m-l').value;if(!label){alert('Remplis !');return;}
+      D.depenses.push({id:nid(),cat:document.getElementById('m-c').value||'📦 Divers',label,detail:'',
+        budgete:parseFloat(document.getElementById('m-b').value)||0,
+        depense:parseFloat(document.getElementById('m-d').value)||0,statut:'todo'});
+      sauv();closeMod();render();
+    });
+}
+
+function openInvForm(){
+  showModal('➕ Ajouter un invité',
+    `<div class="frow"><div class="f"><label>Prénom / Nom *</label><input id="m-n" placeholder="Jean Dupont"/></div>
+     <div class="f"><label>Lien</label><input id="m-l" placeholder="Parrain Tante…"/></div></div>
+     <div class="frow"><div class="f"><label>Type</label><select id="m-t">
+       <option value="adulte">👤 Adulte</option><option value="enfant">🧒 Enfant</option><option value="bebe">👶 Bébé</option>
+     </select></div><div class="f"><label>Âge</label><input id="m-a" placeholder="Ex: 5 ans"/></div></div>
+     <div class="tog-row" onclick="document.getElementById('m-ct').classList.toggle('on')">
+       <div class="tog-track on" id="m-ct"><div class="tog-thumb"></div></div><span class="tog-lbl">Confirmé</span>
+     </div>
+     <div class="frow" style="margin-top:8px"><div class="f"><label>Note / régime</label><input id="m-no" placeholder="Végétarien allergie…"/></div></div>`,
+    ()=>{
+      D.invites.push({id:nid(),nom:document.getElementById('m-n').value,lien:document.getElementById('m-l').value,
+        type:document.getElementById('m-t').value,age:document.getElementById('m-a').value,
+        confirme:document.getElementById('m-ct').classList.contains('on'),note:document.getElementById('m-no').value});
+      sauv();closeMod();render();
+    });
+}
+
+function editInv(id){
+  const inv=D.invites.find(x=>x.id===id);if(!inv)return;
+  showModal('✏️ Modifier invité',
+    `<div class="frow"><div class="f"><label>Prénom / Nom</label><input id="m-n" value="${esc(inv.nom)}"/></div>
+     <div class="f"><label>Lien</label><input id="m-l" value="${esc(inv.lien)}"/></div></div>
+     <div class="frow"><div class="f"><label>Type</label><select id="m-t">
+       <option value="adulte" ${inv.type==='adulte'?'selected':''}>👤 Adulte</option>
+       <option value="enfant" ${inv.type==='enfant'?'selected':''}>🧒 Enfant</option>
+       <option value="bebe" ${inv.type==='bebe'?'selected':''}>👶 Bébé</option>
+     </select></div><div class="f"><label>Âge</label><input id="m-a" value="${esc(inv.age)}"/></div></div>
+     <div class="tog-row" onclick="document.getElementById('m-ct').classList.toggle('on')">
+       <div class="tog-track ${inv.confirme?'on':''}" id="m-ct"><div class="tog-thumb"></div></div><span class="tog-lbl">Confirmé</span>
+     </div>
+     <div class="frow" style="margin-top:8px"><div class="f"><label>Note / régime</label><input id="m-no" value="${esc(inv.note)}"/></div></div>`,
+    ()=>{
+      inv.nom=document.getElementById('m-n').value;inv.lien=document.getElementById('m-l').value;
+      inv.type=document.getElementById('m-t').value;inv.age=document.getElementById('m-a').value;
+      inv.confirme=document.getElementById('m-ct').classList.contains('on');inv.note=document.getElementById('m-no').value;
+      sauv();closeMod();render();
+    });
+}
+
+function delInv(id){if(confirm('Supprimer ?')){D.invites=D.invites.filter(x=>x.id!==id);sauv();render();}}
+
+function openNoteForm(){
+  showModal('📝 Nouvelle note',
+    `<div class="frow"><div class="f"><label>Titre *</label><input id="m-t" placeholder="Ex: Idées déco"/></div></div>
+     <div class="frow"><div class="f"><label>Contenu</label><textarea id="m-c" style="min-height:120px" placeholder="Tes notes…"></textarea></div></div>`,
+    ()=>{
+      const titre=document.getElementById('m-t').value;if(!titre){alert('Remplis le titre !');return;}
+      const d=new Date();const date=d.getDate()+' '+['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'][d.getMonth()]+' '+d.getFullYear();
+      D.notes.push({id:nid(),titre,contenu:document.getElementById('m-c').value,date});
+      sauv();closeMod();render();
+    });
+}
+
+function editNote(id){
+  const n=D.notes.find(x=>x.id===id);if(!n)return;
+  showModal('✏️ Modifier note',
+    `<div class="frow"><div class="f"><label>Titre</label><input id="m-t" value="${esc(n.titre)}"/></div></div>
+     <div class="frow"><div class="f"><label>Contenu</label><textarea id="m-c" style="min-height:140px">${esc(n.contenu)}</textarea></div></div>`,
+    ()=>{n.titre=document.getElementById('m-t').value;n.contenu=document.getElementById('m-c').value;sauv();closeMod();render();});
+}
+
+function delNote(id){if(confirm('Supprimer ?')){D.notes=D.notes.filter(x=>x.id!==id);sauv();render();}}
+
+function showModal(titre,contenu,onOk){
+  document.getElementById('mod-t').textContent=titre;
+  document.getElementById('mod-s').innerHTML=contenu;
+  document.getElementById('mod-a').innerHTML=`<button class="btn btn-ghost" onclick="closeMod()">Annuler</button><button class="btn btn-rose" id="mod-ok">✅ Enregistrer</button>`;
+  document.getElementById('mod-ok').onclick=onOk;
+  document.getElementById('ov').classList.add('on');
+}
+function closeMod(e){if(!e||e.target===document.getElementById('ov'))document.getElementById('ov').classList.remove('on');}
+
+load();go('dash');
+</script>
+</body>
+</html>
